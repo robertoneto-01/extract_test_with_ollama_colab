@@ -6,8 +6,8 @@ ollama:
   timeout_seconds: 300
 
 paths:
-  images_dir: /content/drive/MyDrive/ocr_benchmark/images
-  output_dir: /content/drive/MyDrive/ocr_benchmark/annotations
+  images_dir: /content/drive/MyDrive/
+  output_dir: /content/drive/MyDrive/
 
 image:
   max_side: 1600
@@ -28,7 +28,7 @@ prompt:
     {fields}
 
 document_fields:
-  CNH-FRONT:
+  IDENTIDADE:
     nome: nome completo do titular
     cpf: número do CPF
     documento_identidade: número do documento de identidade, com órgão emissor e UF
@@ -38,24 +38,4 @@ document_fields:
     categoria: categoria da habilitação
     validade: data de validade
     primeira_habilitacao: data da primeira habilitação
-  RG-BACK:
-    registro_geral: número do registro geral
-    data_expedicao: data de expedição
-    nome: nome completo do titular
-    filiacao: nomes da filiação, separados por " / "
-    naturalidade: naturalidade
-    data_nascimento: data de nascimento
-    cpf: número do CPF
-  CIN-FRONT:
-    nome: nome completo do titular
-    cpf: número do registro geral, que é o CPF
-    sexo: sexo
-    data_nascimento: data de nascimento
-    nacionalidade: nacionalidade
-    naturalidade: naturalidade
-    validade: data de validade
-  CIN-BACK:
-    filiacao: nomes da filiação, separados por " / "
-    orgao_expedidor: órgão expedidor
-    local_emissao: local de emissão
-    data_emissao: data de emissão
+  

@@ -1,0 +1,41 @@
+ollama:
+  host: http://127.0.0.1:11434
+  model: qwen3-vl:8b-instruct-q4_K_M
+  context_length: 8192
+  max_output_tokens: 1024
+  timeout_seconds: 300
+
+paths:
+  images_dir: /content/drive/MyDrive/
+  output_dir: /content/drive/MyDrive/
+
+image:
+  max_side: 1600
+  jpeg_quality: 95
+
+run:
+  max_images: 10
+
+prompt:
+  version: v1
+  text: |
+    A imagem mostra um documento brasileiro do tipo {document_class}.
+    Copie o valor de cada campo exatamente como está impresso no documento.
+    Não corrija, não complete e não deduza nenhum valor.
+    Se o campo não existir ou não puder ser lido por inteiro, use null.
+    Copie somente o valor, sem o rótulo do campo.
+    Campos:
+    {fields}
+
+document_fields:
+  IDENTIDADE:
+    nome: nome completo do titular
+    cpf: número do CPF
+    documento_identidade: número do documento de identidade, com órgão emissor e UF
+    data_nascimento: data de nascimento
+    filiacao: nomes da filiação, separados por " / "
+    numero_registro: número de registro da habilitação
+    categoria: categoria da habilitação
+    validade: data de validade
+    primeira_habilitacao: data da primeira habilitação
+  
